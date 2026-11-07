@@ -56,17 +56,17 @@ schema, warehouse, and role.
 
 ```sql
 -- Create a notebook via SQL
-CREATE OR REPLACE NOTEBOOK analytics.notebooks.revenue_analysis
-    FROM '@analytics.stages.notebook_stage'
+CREATE OR REPLACE NOTEBOOK notebooks_analytics.notebooks.revenue_analysis
+    FROM '@notebooks_analytics.stages.notebook_stage'
     MAIN_FILE = 'revenue_analysis.ipynb'
     QUERY_WAREHOUSE = 'ANALYTICS_WH';
 
 -- Alter notebook settings
-ALTER NOTEBOOK analytics.notebooks.revenue_analysis
+ALTER NOTEBOOK notebooks_analytics.notebooks.revenue_analysis
     SET QUERY_WAREHOUSE = 'COMPUTE_WH';
 
 -- Drop a notebook
-DROP NOTEBOOK analytics.notebooks.revenue_analysis;
+DROP NOTEBOOK notebooks_analytics.notebooks.revenue_analysis;
 ```
 
 ### 🗂️ Cell Types
@@ -89,7 +89,7 @@ from snowflake.snowpark.context import get_active_session
 session = get_active_session()
 
 # Query data into a Snowpark DataFrame
-df = session.table("ANALYTICS.MARTS.FCT_ORDERS")
+df = session.table("NOTEBOOKS_ANALYTICS.MARTS.FCT_ORDERS")
 df.show()
 ```
 
@@ -106,7 +106,7 @@ cell1_snowpark = session.create_dataframe(cell1_df)
 # Use pandas for analysis
 import pandas as pd
 
-orders_pdf = session.table("ANALYTICS.MARTS.FCT_ORDERS").to_pandas()
+orders_pdf = session.table("NOTEBOOKS_ANALYTICS.MARTS.FCT_ORDERS").to_pandas()
 
 # Group and summarise
 summary = orders_pdf.groupby("REGION").agg(
@@ -189,10 +189,10 @@ Notebooks integrate with Snowflake's RBAC model for sharing and collaboration:
 
 ```sql
 -- Grant access to a notebook
-GRANT USAGE ON NOTEBOOK analytics.notebooks.revenue_analysis TO ROLE analyst;
+GRANT USAGE ON NOTEBOOK notebooks_analytics.notebooks.revenue_analysis TO ROLE analyst;
 
 -- Grant access to run (execute) the notebook
-GRANT MONITOR ON NOTEBOOK analytics.notebooks.revenue_analysis TO ROLE analyst;
+GRANT MONITOR ON NOTEBOOK notebooks_analytics.notebooks.revenue_analysis TO ROLE analyst;
 ```
 
 Notebooks can also be scheduled to run automatically using Snowflake Tasks:
@@ -203,7 +203,7 @@ CREATE OR REPLACE TASK run_revenue_notebook
     WAREHOUSE = 'COMPUTE_WH'
     SCHEDULE = 'USING CRON 0 8 * * * Europe/London'
 AS
-    EXECUTE NOTEBOOK analytics.notebooks.revenue_analysis;
+    EXECUTE NOTEBOOK notebooks_analytics.notebooks.revenue_analysis;
 ```
 
 ## 💡 Tutorial

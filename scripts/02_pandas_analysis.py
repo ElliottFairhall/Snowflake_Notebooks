@@ -2,7 +2,7 @@
 from snowflake.snowpark.context import get_active_session
 
 session = get_active_session()
-orders_pdf = session.table("ANALYTICS.MARTS.FCT_ORDERS").to_pandas()
+orders_pdf = session.table("NOTEBOOKS_ANALYTICS.MARTS.FCT_ORDERS").to_pandas()
 
 # Group and summarise
 summary = (
@@ -15,4 +15,4 @@ summary = (
     .reset_index()
 )
 
-summary
+summary  # noqa: B018
