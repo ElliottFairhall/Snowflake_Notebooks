@@ -1,6 +1,6 @@
 # Snowflake Notebooks - Architecture and design rationale
 
-*Last updated: 2026-11-07 · commit 2edefc322*
+*Last updated: 2026-12-02 · commit c2f7a6232*
 
 ## 1. Purpose and scope
 
@@ -22,17 +22,9 @@ claim about that beyond the statement above.
 
 ## 3. Architecture at a glance
 
-```mermaid
-graph LR
-    setup["00 setup - SQL, SYSADMIN"] -->|creates| env[("NOTEBOOKS_ANALYTICS schemas, stage - two XSMALL warehouses")]
-    setup -->|loads| orders[("NOTEBOOKS_ANALYTICS.MARTS.FCT_ORDERS - Snowflake table")]
-    stage["NOTEBOOK_STAGE - Snowflake stage"] -->|supplies main file to| nbobj["Notebook object - CREATE NOTEBOOK"]
-    nbobj -->|runs on| env
-    nbobj -->|reads via Snowpark| orders
-    py["Python cells - Snowpark, pandas, Streamlit"] -->|draw charts from| orders
-    task["Task - CRON, EXECUTE NOTEBOOK"] -->|runs daily| nbobj
-    grants["Grants - USAGE, MONITOR"] -->|open to a role| nbobj
-```
+![Architecture at a glance diagram](diagrams/architecture-at-a-glance.png)
+
+Diagram source: [architecture-at-a-glance.drawio](diagrams/architecture-at-a-glance.drawio)
 
 A notebook object lives in a schema, takes its main file from a stage and runs on a named query warehouse. Python cells
 use the session Snowsight provides; a task can execute the notebook on a schedule; privileges are granted on the
