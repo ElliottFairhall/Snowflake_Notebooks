@@ -225,8 +225,8 @@ everything from ad-hoc analysis to production-quality data processing.
 
 ## 📖 Additional Resources
 
-- [Snowflake Notebooks Documentation](https://docs.snowflake.com/en/user-guide/ui-snowsight/notebooks)
-- [Getting Started with Snowflake Notebooks](https://quickstarts.snowflake.com/guide/getting_started_with_snowflake_notebooks/)
+- [Snowflake Notebooks Documentation](https://docs.snowflake.com/en/user-guide/ui-snowsight/notebooks-in-workspaces/notebooks-in-workspaces-overview)
+- [Snowflake docs - Notebooks](https://docs.snowflake.com/en/user-guide/ui-snowsight/notebooks-in-workspaces/notebooks-in-workspaces-overview)
 - [Snowpark Python in Notebooks](https://docs.snowflake.com/en/developer-guide/snowpark/python/index)
 
 ## ⚠️ Disclaimer
